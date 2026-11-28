@@ -88,4 +88,4 @@ The jar ends up in `build/libs/`. For Minecraft 26.1.2:
 
 ## Licence
 
-All rights reserved. The source is public for reference only. See [LICENSE](LICENSE).
+All rights reserved. RadioNetwork is free to use: you can download it and run it on your own server, including one that takes donations. You can't redistribute it, publish modified versions or sell it. See [LICENSE](LICENSE) for the full terms.
