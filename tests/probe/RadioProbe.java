@@ -715,6 +715,14 @@ public final class RadioProbe extends JavaPlugin {
         eq("and it cools down", field(j2, "state"), Jammers.State.COOLDOWN);
         eq("with the jam lifted", jammers.lossAt(at), 0);
 
+        // A bolt that comes down on a lightning rod is grounded and harms nothing.
+        Block rod = blockAt(90, 168);
+        rod.setType(Material.LIGHTNING_ROD, false);
+        ok("a bolt on a rod is grounded", dev.radionetwork.Weather.grounded(rod.getLocation().add(0.5, 0, 0.5)));
+        ok("a bolt in the block above a rod is grounded too", dev.radionetwork.Weather.grounded(rod.getLocation().add(0.5, 1, 0.5)));
+        rod.setType(Material.AIR, false);
+        ok("a bolt on bare ground is not", !dev.radionetwork.Weather.grounded(rod.getLocation().add(0.5, 1, 0.5)));
+
         jammers.remove(j2);
         b2.setType(Material.AIR, false);
         mgr.unregister(t);

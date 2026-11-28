@@ -267,9 +267,10 @@ weather:
   notices: false
   # A lightning strike this close (in blocks) to a terminal knocks it offline for a random time between these
   # (seconds). Its listeners are told, and it announces itself on its frequency again when it comes back. A jammer on
-  # that terminal overheats (it does not explode): it cools down, then warms up from scratch. A vanilla Lightning Rod
-  # nearby draws strikes away from it. A strike this close to a Radio Jukebox, Signal Repeater or Signal Jammer also
-  # destroys the Signal Cable linking it to its terminal (no refund; it has to be linked again), unless cut-cables is false.
+  # that terminal overheats (it does not explode): it cools down, then warms up from scratch. A bolt that comes down on a
+  # Lightning Rod (a vanilla one, or a Signal Repeater) is grounded and harms nothing, so a rod beside a terminal
+  # protects it. A strike this close to a Radio Jukebox, Signal Repeater or Signal Jammer also destroys the Signal
+  # Cable linking it to its terminal (no refund; it has to be linked again), unless cut-cables is false.
   lightning:
     enabled: true
     # A strike this many blocks from a terminal (or from a linked device) counts as a hit.

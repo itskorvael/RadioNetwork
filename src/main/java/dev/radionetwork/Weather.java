@@ -177,6 +177,9 @@ public final class Weather implements Listener {
             return;
         }
         Location bolt = event.getLightning().getLocation();
+        if (grounded(bolt)) {
+            return; // a rod took it: that is what a rod is for
+        }
         double radius = Math.max(0.0, plugin.getConfig().getDouble("weather.lightning.radius", 5.0));
         // Cables first: a jammer whose cable is cut has nothing left to overheat when its terminal is struck too.
         severCables(bolt, radius);
@@ -185,6 +188,26 @@ public final class Weather implements Listener {
                 strike(radio);
             }
         }
+    }
+
+    /**
+     * True when the bolt came down on a lightning rod (a vanilla one, or a Signal Repeater, which is one). The rod
+     * carries it into the ground, so nothing nearby is struck: a rod beside a terminal protects it instead of drawing
+     * the bolt onto it. Vanilla puts the bolt in the block above the rod; the block itself and the one below are
+     * checked as well.
+     */
+    public static boolean grounded(Location bolt) {
+        World world = bolt.getWorld();
+        if (world == null) {
+            return false;
+        }
+        for (int dy = 0; dy >= -2; dy--) {
+            if (world.getBlockAt(bolt.getBlockX(), bolt.getBlockY() + dy, bolt.getBlockZ()).getType()
+                    == org.bukkit.Material.LIGHTNING_ROD) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean near(@Nullable Location at, Location bolt, double radius) {
